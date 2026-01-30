@@ -73,7 +73,7 @@ export async function action({request}: Route.ActionArgs): Promise<SignupRespons
   let response: Response
 
   try {
-    response = await fetch(`${process.env.API_URL}/auth/register`, {
+    response = await fetch(`http://localhost:3000/auth/register`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

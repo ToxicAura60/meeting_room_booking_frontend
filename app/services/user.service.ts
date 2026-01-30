@@ -17,7 +17,7 @@ interface listUserBookingsParams {
 
 export async function listUserBookings({accessToken}: listUserBookingsParams): Promise<ListUserBookingsResponse> {
   try {
-    const response = await fetch(`${process.env.API_URL}/user/booking`, {
+    const response = await fetch(`http://localhost:3000/user/booking`, {
       method: "GET",
       headers: {
         "Authorization": `Bearer ${accessToken}`

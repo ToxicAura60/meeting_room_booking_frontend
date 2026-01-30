@@ -7,7 +7,7 @@ interface RefreshAccessTokenResponse {
 export async function refreshAccessToken({refreshToken}: {refreshToken: string}): Promise<RefreshAccessTokenResponse> {
   var response: Response
   try {
-    response = await fetch(`${process.env.API_URL}/auth/refresh`, {
+    response = await fetch(`http://localhost:3000/auth/refresh`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

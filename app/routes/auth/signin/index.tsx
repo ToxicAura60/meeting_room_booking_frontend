@@ -65,12 +65,11 @@ export async function action({ request }: Route.ActionArgs): Promise<LoginRespon
 
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
-  const staySignedIn = formData.get("stay_signed_in")
+  const staySignedIn = formData.get("stay_signed_in") === "on"
 
-
-  let response: Response
+  let response
   try {
-    response = await fetch(`${process.env.API_URL}/auth/login`, {
+    response = await fetch(`http://localhost:3000/auth/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -78,13 +77,13 @@ export async function action({ request }: Route.ActionArgs): Promise<LoginRespon
       body: JSON.stringify({ 
         email, 
         password,
-        stay_signed_in: staySignedIn === "on"
+        stay_signed_in: staySignedIn
       }),
     });
   } catch (error) {
     return {
       status: "error",
-      message: "Unknown error occured"
+      message: "unknown error occured"
     }
   }
 

@@ -16,7 +16,7 @@ interface ListMeetingRoomsParams {
 
 export async function listMeetingRooms({accessToken}: ListMeetingRoomsParams): Promise<ListMeetingRoomsResponse> {
   try {
-    const response = await fetch(`${process.env.API_URL}/meeting-room`, {
+    const response = await fetch(`http://localhost:3000/meeting-room`, {
       method: "GET",
       headers: {
         "Authorization": `Bearer ${accessToken}`
